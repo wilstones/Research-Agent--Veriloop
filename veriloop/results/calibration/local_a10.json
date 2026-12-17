@@ -1,0 +1,108 @@
+{
+  "calibration": {
+    "alpha": 0.1,
+    "delta": 0.1,
+    "n_records": 3000,
+    "n_tune": 900,
+    "n_cal": 2100,
+    "tiers": [
+      "local"
+    ],
+    "candidates": 13,
+    "tested": 11,
+    "certified_count": 10,
+    "policy": {
+      "local_support": 0.7,
+      "local_refute": 1.01,
+      "local_nei": 1.01,
+      "llm": {},
+      "alpha": 0.1,
+      "delta": 0.1,
+      "certified": true,
+      "n_calibration": 2100,
+      "stats": {
+        "calibration": {
+          "n": 2100,
+          "n_unsupported": 1060,
+          "misses": 57,
+          "miss_rate": 0.05377358490566038,
+          "false_alarms": 632,
+          "false_alarm_rate": 0.6076923076923076,
+          "accuracy": 0.48523809523809525,
+          "cost_per_claim": 0.0,
+          "llm_rate": 0.0,
+          "decided_by": {
+            "local": 2100
+          }
+        },
+        "p_value": 3.772722354141606e-08,
+        "miss_rate_upper_95": 0.06659751455682092,
+        "all_records": {
+          "n": 3000,
+          "n_unsupported": 1539,
+          "misses": 91,
+          "miss_rate": 0.05912930474333983,
+          "false_alarms": 875,
+          "false_alarm_rate": 0.5989048596851472,
+          "accuracy": 0.49266666666666664,
+          "cost_per_claim": 0.0,
+          "llm_rate": 0.0,
+          "decided_by": {
+            "local": 3000
+          }
+        }
+      }
+    },
+    "all_to_last_tier": {
+      "n": 2100,
+      "n_unsupported": 1060,
+      "misses": 0,
+      "miss_rate": 0.0,
+      "false_alarms": 1040,
+      "false_alarm_rate": 1.0,
+      "accuracy": 0.30047619047619045,
+      "cost_per_claim": 0.0,
+      "llm_rate": 0.0,
+      "decided_by": {
+        "local": 2100
+      }
+    },
+    "local_only_argmax": {
+      "n": 2100,
+      "n_unsupported": 1060,
+      "misses": 274,
+      "miss_rate": 0.25849056603773585,
+      "false_alarms": 339,
+      "false_alarm_rate": 0.32596153846153847,
+      "accuracy": 0.6004761904761905,
+      "cost_per_claim": 0.0,
+      "llm_rate": 0.0,
+      "decided_by": {
+        "local": 2100
+      }
+    }
+  },
+  "validity": {
+    "trials": 100,
+    "violation_rate": 0.05,
+    "delta": 0.1,
+    "alpha": 0.1,
+    "mean_test_miss_rate": 0.06314832013864465,
+    "mean_cost_per_claim": 0.0,
+    "mean_llm_rate": 0.0
+  },
+  "pareto": [
+    {
+      "cost": 0.0,
+      "miss_rate": 0.0,
+      "false_alarm_rate": 1.0,
+      "llm_rate": 0.0,
+      "policy": {
+        "local_support": 0.95,
+        "local_refute": 1.01,
+        "local_nei": 1.01,
+        "llm": {}
+      }
+    }
+  ]
+}

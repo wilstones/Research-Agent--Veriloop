@@ -1,0 +1,47 @@
+{
+  "local_support": 0.6,
+  "local_refute": 1.01,
+  "local_nei": 1.01,
+  "llm": {},
+  "alpha": 0.1,
+  "delta": 0.1,
+  "certified": true,
+  "n_calibration": 2100,
+  "stats": {
+    "calibration": {
+      "n": 2100,
+      "n_unsupported": 1060,
+      "misses": 77,
+      "local_supports": 552,
+      "local_support_error_rate": 0.13949275362318841,
+      "miss_rate": 0.07264150943396226,
+      "false_alarms": 565,
+      "false_alarm_rate": 0.5432692307692307,
+      "accuracy": 0.5380952380952381,
+      "cost_per_claim": 0.0,
+      "llm_rate": 0.0,
+      "decided_by": {
+        "local": 2100
+      }
+    },
+    "p_value": 0.00120051250895018,
+    "miss_rate_upper_95": 0.08713034730323278,
+    "all_records": {
+      "n": 3000,
+      "n_unsupported": 1539,
+      "misses": 119,
+      "local_supports": 807,
+      "local_support_error_rate": 0.14745972738537794,
+      "miss_rate": 0.07732293697205977,
+      "false_alarms": 773,
+      "false_alarm_rate": 0.5290896646132786,
+      "accuracy": 0.55,
+      "cost_per_claim": 0.0,
+      "llm_rate": 0.0,
+      "decided_by": {
+        "local": 3000
+      }
+    }
+  },
+  "reference": "gold"
+}

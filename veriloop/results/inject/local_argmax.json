@@ -1,0 +1,59 @@
+{
+  "bench": "data/inject/vitaminc_test.jsonl",
+  "items": 800,
+  "local": {
+    "n": 800,
+    "errors_planted": 700,
+    "caught_overall": 0.8257,
+    "miss_rate": 0.1743,
+    "miss_rate_upper_95": 0.1996,
+    "false_alarm_rate": 0.27,
+    "by_type": {
+      "addition": {
+        "n": 100,
+        "caught": 0.78,
+        "exact_label": 0.61
+      },
+      "comparison": {
+        "n": 100,
+        "caught": 0.6,
+        "exact_label": 0.19
+      },
+      "date": {
+        "n": 44,
+        "caught": 1.0,
+        "exact_label": 0.4318
+      },
+      "entity": {
+        "n": 100,
+        "caught": 0.57,
+        "exact_label": 0.31
+      },
+      "negation": {
+        "n": 100,
+        "caught": 0.94,
+        "exact_label": 0.28
+      },
+      "number": {
+        "n": 87,
+        "caught": 0.9425,
+        "exact_label": 0.5517
+      },
+      "wrong_source": {
+        "n": 100,
+        "caught": 0.96,
+        "exact_label": 0.69
+      },
+      "year": {
+        "n": 69,
+        "caught": 0.971,
+        "exact_label": 0.5362
+      }
+    },
+    "decided_by": {
+      "local": 800
+    },
+    "cost_per_claim": 0.0,
+    "ms_per_claim": 4.3
+  }
+}

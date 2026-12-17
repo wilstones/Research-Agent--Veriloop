@@ -1,0 +1,106 @@
+{
+  "n": 1500,
+  "seed": 7,
+  "models": {
+    "models/pilot": {
+      "gold_sentence_only": {
+        "accuracy": 0.662,
+        "settles_alone@0.9": 0.131,
+        "wrong_when_settling@0.9": 0.056,
+        "false_accepts@0.9": 11,
+        "settles_alone@0.8": 0.218,
+        "wrong_when_settling@0.8": 0.08,
+        "false_accepts@0.8": 23,
+        "settles_alone@0.7": 0.327,
+        "wrong_when_settling@0.7": 0.143,
+        "false_accepts@0.7": 44
+      },
+      "3_sentences_140_words": {
+        "accuracy": 0.6067,
+        "settles_alone@0.9": 0.148,
+        "wrong_when_settling@0.9": 0.135,
+        "false_accepts@0.9": 22,
+        "settles_alone@0.8": 0.291,
+        "wrong_when_settling@0.8": 0.256,
+        "false_accepts@0.8": 33,
+        "settles_alone@0.7": 0.413,
+        "wrong_when_settling@0.7": 0.305,
+        "false_accepts@0.7": 50
+      },
+      "2_sentences_70_words": {
+        "accuracy": 0.632,
+        "settles_alone@0.9": 0.145,
+        "wrong_when_settling@0.9": 0.115,
+        "false_accepts@0.9": 19,
+        "settles_alone@0.8": 0.268,
+        "wrong_when_settling@0.8": 0.194,
+        "false_accepts@0.8": 32,
+        "settles_alone@0.7": 0.4,
+        "wrong_when_settling@0.7": 0.247,
+        "false_accepts@0.7": 53
+      },
+      "1_sentence": {
+        "accuracy": 0.6227,
+        "settles_alone@0.9": 0.14,
+        "wrong_when_settling@0.9": 0.086,
+        "false_accepts@0.9": 14,
+        "settles_alone@0.8": 0.269,
+        "wrong_when_settling@0.8": 0.196,
+        "false_accepts@0.8": 28,
+        "settles_alone@0.7": 0.412,
+        "wrong_when_settling@0.7": 0.251,
+        "false_accepts@0.7": 49
+      }
+    },
+    "models/pilot-v2": {
+      "gold_sentence_only": {
+        "accuracy": 0.6533,
+        "settles_alone@0.9": 0.147,
+        "wrong_when_settling@0.9": 0.072,
+        "false_accepts@0.9": 9,
+        "settles_alone@0.8": 0.261,
+        "wrong_when_settling@0.8": 0.122,
+        "false_accepts@0.8": 17,
+        "settles_alone@0.7": 0.374,
+        "wrong_when_settling@0.7": 0.169,
+        "false_accepts@0.7": 32
+      },
+      "3_sentences_140_words": {
+        "accuracy": 0.6233,
+        "settles_alone@0.9": 0.141,
+        "wrong_when_settling@0.9": 0.142,
+        "false_accepts@0.9": 19,
+        "settles_alone@0.8": 0.253,
+        "wrong_when_settling@0.8": 0.187,
+        "false_accepts@0.8": 33,
+        "settles_alone@0.7": 0.406,
+        "wrong_when_settling@0.7": 0.259,
+        "false_accepts@0.7": 56
+      },
+      "2_sentences_70_words": {
+        "accuracy": 0.622,
+        "settles_alone@0.9": 0.151,
+        "wrong_when_settling@0.9": 0.115,
+        "false_accepts@0.9": 14,
+        "settles_alone@0.8": 0.295,
+        "wrong_when_settling@0.8": 0.194,
+        "false_accepts@0.8": 29,
+        "settles_alone@0.7": 0.43,
+        "wrong_when_settling@0.7": 0.253,
+        "false_accepts@0.7": 45
+      },
+      "1_sentence": {
+        "accuracy": 0.6213,
+        "settles_alone@0.9": 0.159,
+        "wrong_when_settling@0.9": 0.146,
+        "false_accepts@0.9": 11,
+        "settles_alone@0.8": 0.305,
+        "wrong_when_settling@0.8": 0.201,
+        "false_accepts@0.8": 20,
+        "settles_alone@0.7": 0.443,
+        "wrong_when_settling@0.7": 0.26,
+        "false_accepts@0.7": 34
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "model": {
+    "vocab_size": 16000,
+    "max_len": 128,
+    "hidden": 256,
+    "layers": 4,
+    "heads": 4,
+    "ff": 1024,
+    "dropout": 0.1,
+    "n_match": 5,
+    "n_labels": 3
+  },
+  "best_step": 4000,
+  "best_dev_acc": 0.555,
+  "dev_limit": 3000,
+  "temperature": 1.0,
+  "parameters": 7356675,
+  "labels": [
+    "SUPPORTS",
+    "REFUTES",
+    "NOT ENOUGH INFO"
+  ],
+  "seed": 13,
+  "temperature_note": "temperature scaling (T=1.155 fitted on held-out validation) increased ECE on validation and test, so it is not applied"
+}

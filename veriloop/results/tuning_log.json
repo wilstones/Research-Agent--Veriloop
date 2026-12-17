@@ -1,0 +1,317 @@
+{
+  "runs": {
+    "pilot": {
+      "steps": 6000.0,
+      "batch_size": 64.0,
+      "lr": 0.0005,
+      "examples_seen": 383965.0,
+      "epochs": 1.036,
+      "train_minutes": 91.79,
+      "best_dev_acc": 0.5550000071525574,
+      "parameters": 7356675.0
+    },
+    "pilot-v2": {
+      "steps": 3000.0,
+      "batch_size": 64.0,
+      "lr": 0.0002,
+      "examples_seen": 192000.0,
+      "epochs": 0.663,
+      "train_minutes": 47.44,
+      "best_dev_acc": 0.5353333353996277,
+      "parameters": 7356675.0
+    }
+  },
+  "baselines": {
+    "always_supports": {
+      "accuracy": 0.5012,
+      "macro_f1": 0.2226
+    },
+    "tfidf_claim_only": {
+      "accuracy": 0.4817,
+      "macro_f1": 0.349
+    },
+    "tfidf_claim_evidence": {
+      "accuracy": 0.6274,
+      "macro_f1": 0.5817
+    },
+    "tfidf_claim_evidence_plain": {
+      "accuracy": 0.5168,
+      "macro_f1": 0.421
+    },
+    "our transformer v1": {
+      "accuracy": 0.6548,
+      "macro_f1": 0.6072
+    },
+    "our transformer v2": {
+      "accuracy": 0.6435,
+      "macro_f1": 0.5959
+    }
+  },
+  "temperature_scaling": {
+    "fitted_temperature": 1.1,
+    "ece_raw": 0.035,
+    "ece_scaled": 0.0377
+  },
+  "passage_windows": [
+    {
+      "model": "v1",
+      "passages": "gold_sentence_only",
+      "accuracy": 0.662,
+      "settles alone @0.8": 0.218,
+      "false accepts @0.8": 23
+    },
+    {
+      "model": "v1",
+      "passages": "3_sentences_140_words",
+      "accuracy": 0.6067,
+      "settles alone @0.8": 0.291,
+      "false accepts @0.8": 33
+    },
+    {
+      "model": "v1",
+      "passages": "2_sentences_70_words",
+      "accuracy": 0.632,
+      "settles alone @0.8": 0.268,
+      "false accepts @0.8": 32
+    },
+    {
+      "model": "v1",
+      "passages": "1_sentence",
+      "accuracy": 0.6227,
+      "settles alone @0.8": 0.269,
+      "false accepts @0.8": 28
+    },
+    {
+      "model": "v2",
+      "passages": "gold_sentence_only",
+      "accuracy": 0.6533,
+      "settles alone @0.8": 0.261,
+      "false accepts @0.8": 17
+    },
+    {
+      "model": "v2",
+      "passages": "3_sentences_140_words",
+      "accuracy": 0.6233,
+      "settles alone @0.8": 0.253,
+      "false accepts @0.8": 33
+    },
+    {
+      "model": "v2",
+      "passages": "2_sentences_70_words",
+      "accuracy": 0.622,
+      "settles alone @0.8": 0.295,
+      "false accepts @0.8": 29
+    },
+    {
+      "model": "v2",
+      "passages": "1_sentence",
+      "accuracy": 0.6213,
+      "settles alone @0.8": 0.305,
+      "false accepts @0.8": 20
+    }
+  ],
+  "threshold_sweep_v2": [
+    {
+      "tau": 0.35,
+      "miss_rate": 0.1813,
+      "false_alarm_rate": 0.3703,
+      "accepted": 0.3997
+    },
+    {
+      "tau": 0.4,
+      "miss_rate": 0.178,
+      "false_alarm_rate": 0.3751,
+      "accepted": 0.3957
+    },
+    {
+      "tau": 0.45,
+      "miss_rate": 0.1696,
+      "false_alarm_rate": 0.3895,
+      "accepted": 0.3843
+    },
+    {
+      "tau": 0.5,
+      "miss_rate": 0.1507,
+      "false_alarm_rate": 0.4093,
+      "accepted": 0.365
+    },
+    {
+      "tau": 0.55,
+      "miss_rate": 0.115,
+      "false_alarm_rate": 0.4565,
+      "accepted": 0.3237
+    },
+    {
+      "tau": 0.6,
+      "miss_rate": 0.0773,
+      "false_alarm_rate": 0.5291,
+      "accepted": 0.269
+    },
+    {
+      "tau": 0.65,
+      "miss_rate": 0.0585,
+      "false_alarm_rate": 0.5941,
+      "accepted": 0.2277
+    },
+    {
+      "tau": 0.7,
+      "miss_rate": 0.0455,
+      "false_alarm_rate": 0.6249,
+      "accepted": 0.206
+    },
+    {
+      "tau": 0.75,
+      "miss_rate": 0.0383,
+      "false_alarm_rate": 0.6564,
+      "accepted": 0.187
+    },
+    {
+      "tau": 0.8,
+      "miss_rate": 0.0266,
+      "false_alarm_rate": 0.6906,
+      "accepted": 0.1643
+    },
+    {
+      "tau": 0.85,
+      "miss_rate": 0.0208,
+      "false_alarm_rate": 0.7331,
+      "accepted": 0.1407
+    },
+    {
+      "tau": 0.9,
+      "miss_rate": 0.0162,
+      "false_alarm_rate": 0.7851,
+      "accepted": 0.113
+    },
+    {
+      "tau": 0.95,
+      "miss_rate": 0.0,
+      "false_alarm_rate": 1.0,
+      "accepted": 0.0
+    }
+  ],
+  "number_parser_cases": [
+    {
+      "claim": "Revenue was under 23.5 million.",
+      "evidence": "Revenue exceeded 23 million.",
+      "expected": "bounds overlap: must not be a conflict",
+      "status": "match",
+      "conflicts": [],
+      "missing": []
+    },
+    {
+      "claim": "Sales were 9.8 million dollars.",
+      "evidence": "Sales were $9,812,000.",
+      "expected": "rounded figure: should match",
+      "status": "match",
+      "conflicts": [],
+      "missing": []
+    },
+    {
+      "claim": "The course lasted ten weeks.",
+      "evidence": "The course lasted eight weeks.",
+      "expected": "word numbers: should conflict",
+      "status": "conflict",
+      "conflicts": [
+        [
+          "ten",
+          "eight"
+        ]
+      ],
+      "missing": []
+    },
+    {
+      "claim": "The trial ran for over eight weeks.",
+      "evidence": "The trial ran for nine weeks.",
+      "expected": "over eight weeks is a duration of 8: conflicts with 9",
+      "status": "conflict",
+      "conflicts": [
+        [
+          "eight",
+          "nine"
+        ]
+      ],
+      "missing": []
+    },
+    {
+      "claim": "COVID-19 cases rose in March.",
+      "evidence": "Cases rose in March.",
+      "expected": "'19' in a name is not a number",
+      "status": "none",
+      "conflicts": [],
+      "missing": []
+    }
+  ],
+  "debug_log": [
+    {
+      "area": "Training",
+      "symptom": "Dev accuracy stuck near 55% while test reached 65%",
+      "diagnosis": "First 3,000 dev rows are all real edits (harder)",
+      "fix": "Kept them for selection, reported test separately",
+      "effect": "Correct reading of curves"
+    },
+    {
+      "area": "Baseline",
+      "symptom": "TF-IDF at 51.7%",
+      "diagnosis": "Bag of words cannot compare numbers",
+      "fix": "Overlap, number and negation features",
+      "effect": "62.7%"
+    },
+    {
+      "area": "Calibration",
+      "symptom": "Temperature scaling raised ECE",
+      "diagnosis": "Model already calibrated on average",
+      "fix": "Kept T = 1; tuned thresholds instead",
+      "effect": "ECE 1.9% kept"
+    },
+    {
+      "area": "Data",
+      "symptom": "Entity swaps edited month names",
+      "diagnosis": "Generator treated months as entities",
+      "fix": "Protect months and number spans",
+      "effect": "Valid hard negatives"
+    },
+    {
+      "area": "Rules",
+      "symptom": "False conflicts on 'under 23.5m' vs 'more than 23m'",
+      "diagnosis": "Numbers compared as points",
+      "fix": "Interval reasoning with hedges",
+      "effect": "No false vetoes in tests"
+    },
+    {
+      "area": "Cascade",
+      "symptom": "Middle tier accepted every verdict",
+      "diagnosis": "Threshold not applied to intermediate tiers",
+      "fix": "Same decision rule for all tiers",
+      "effect": "Guarantee simulation matches code"
+    },
+    {
+      "area": "Long pages",
+      "symptom": "Model settled 2 of 70 real claims",
+      "diagnosis": "Evidence truncated in 140-word passages",
+      "fix": "2-sentence windows + long-page training (v2)",
+      "effect": "Fewer false accepts"
+    },
+    {
+      "area": "Citations",
+      "symptom": "0 cited sentences on long reports",
+      "diagnosis": "Agent re-typed the report; text drifted or was cut",
+      "fix": "Model returns (sentence, source) pairs; code inserts markers",
+      "effect": "Reports always cited"
+    },
+    {
+      "area": "Robustness",
+      "symptom": "Job crashed on a damaged PDF",
+      "diagnosis": "Parser error not caught",
+      "fix": "Guarded parsing; page marked unreadable",
+      "effect": "Jobs finish"
+    },
+    {
+      "area": "Cost/limits",
+      "symptom": "Repairs found nothing; high cost",
+      "diagnosis": "18 parallel searches hit rate limits; Opus/Sonnet everywhere",
+      "fix": "Concurrency cap, retry-after, Haiku budget profile, prompt caching",
+      "effect": "Repairs succeed; cost down"
+    }
+  ]
+}

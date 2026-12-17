@@ -1,0 +1,12 @@
+.git
+.env
+data/*
+!data/vitaminc_lite
+results/eval/
+logs/
+**/__pycache__
+*.pyc
+.pytest_cache
+models/deberta-*
+models/retriever-*
+paper/node_modules

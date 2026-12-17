@@ -1,0 +1,5 @@
+{
+  "path": "models/pilot-v2",
+  "adopted": 1797277823.9558344,
+  "note": "context-augmented + hard-negative retraining of the pilot (results/pilot-v2); models/pilot is the paper model v1"
+}

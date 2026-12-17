@@ -1,0 +1,11 @@
+# Runtime (CPU). Install PyTorch first for your platform: https://pytorch.org (the Docker image does this for you).
+anthropic>=0.70
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+pydantic>=2.6
+tokenizers>=0.19
+trafilatura>=1.12
+pypdf>=4.0
+numpy>=1.26
+scipy>=1.11

@@ -1,0 +1,20 @@
+{
+  "always_supports": {
+    "accuracy": 0.5012,
+    "macro_f1": 0.2226
+  },
+  "tfidf_claim_only": {
+    "accuracy": 0.4817,
+    "macro_f1": 0.349
+  },
+  "tfidf_claim_evidence": {
+    "accuracy": 0.6274,
+    "macro_f1": 0.5817,
+    "note": "TF-IDF blocks + overlap, number-agreement (veriloop.textnum) and negation features"
+  },
+  "tfidf_claim_evidence_plain": {
+    "accuracy": 0.5168,
+    "macro_f1": 0.421,
+    "note": "same TF-IDF blocks without the overlap and number-agreement features (earlier run of verifier.baselines in this session)"
+  }
+}

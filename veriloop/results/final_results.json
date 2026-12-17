@@ -1,0 +1,125 @@
+{
+  "vitaminc_test": {
+    "v1": {
+      "accuracy": 0.6548,
+      "macro F1": 0.6072,
+      "recall SUPPORTS": 0.8141,
+      "recall REFUTES": 0.4878,
+      "recall NEI": 0.5143,
+      "acc. real edits": 0.6221,
+      "acc. synthetic": 0.7094,
+      "changed number rejected": 0.7181
+    },
+    "v2": {
+      "accuracy": 0.6435,
+      "macro F1": 0.5959,
+      "recall SUPPORTS": 0.7239,
+      "recall REFUTES": 0.6205,
+      "recall NEI": 0.4016,
+      "acc. real edits": 0.5921,
+      "acc. synthetic": 0.7291,
+      "changed number rejected": 0.8268
+    }
+  },
+  "live_sample_accuracy_v2": {
+    "n": 5000,
+    "accuracy": 0.649,
+    "ms_per_pair": 2.8
+  },
+  "veriinject_argmax": {
+    "v1": {
+      "addition": 0.78,
+      "comparison": 0.6,
+      "date": 1.0,
+      "entity": 0.57,
+      "negation": 0.94,
+      "number": 0.9425,
+      "wrong_source": 0.96,
+      "year": 0.971,
+      "ALL ERRORS": 0.8257,
+      "false alarms": 0.27
+    },
+    "v2 (live)": {
+      "addition": 0.86,
+      "comparison": 0.82,
+      "date": 0.9773,
+      "entity": 0.71,
+      "negation": 1.0,
+      "number": 0.954,
+      "wrong_source": 1.0,
+      "year": 0.971,
+      "ALL ERRORS": 0.9029,
+      "false alarms": 0.38
+    }
+  },
+  "guarantee": {
+    "plain_rule": {
+      "miss_rate": 0.180188679245283,
+      "false_alarm_rate": 0.38076923076923075
+    },
+    "certified": [
+      {
+        "alpha": 0.1,
+        "threshold": 0.6,
+        "certified": true,
+        "miss rate": 0.0726,
+        "95% upper bound": 0.0871,
+        "false alarms": 0.5433,
+        "splits over alpha (of 100)": 0,
+        "mean held-out miss rate": 0.0693
+      },
+      {
+        "alpha": 0.05,
+        "threshold": 0.8,
+        "certified": true,
+        "miss rate": 0.0274,
+        "95% upper bound": 0.0371,
+        "false alarms": 0.6952,
+        "splits over alpha (of 100)": 7,
+        "mean held-out miss rate": 0.0275
+      }
+    ]
+  },
+  "cascade_simulation": [
+    {
+      "scenario": "weaker Claude tiers",
+      "certified": false,
+      "cascade $/claim": 0.01386,
+      "all-to-Sonnet $/claim": null,
+      "sent to Claude": 1.0,
+      "cascade miss rate": 0.06321,
+      "all-to-Sonnet miss rate": null
+    },
+    {
+      "scenario": "stronger Claude tiers",
+      "certified": true,
+      "cascade $/claim": 0.01189,
+      "all-to-Sonnet $/claim": 0.01386,
+      "sent to Claude": 0.8581,
+      "cascade miss rate": 0.03774,
+      "all-to-Sonnet miss rate": 0.02075
+    }
+  ],
+  "comparison_published": {
+    "ALBERT-base, trained on FEVER (Schuster et al. 2021)": {
+      "VitaminC real (%)": 54.78,
+      "VitaminC synthetic (%)": 79.18
+    },
+    "ALBERT-base, trained on VitaminC (Schuster et al. 2021)": {
+      "VitaminC real (%)": 86.16,
+      "VitaminC synthetic (%)": 89.78
+    },
+    "ALBERT-xlarge, trained on VitaminC (Schuster et al. 2021)": {
+      "VitaminC real (%)": 88.64,
+      "VitaminC synthetic (%)": 93.84
+    },
+    "Ours v1, 7.4M from scratch, CPU": {
+      "VitaminC real (%)": 62.21,
+      "VitaminC synthetic (%)": 70.94
+    },
+    "Ours v2 (final), 7.4M from scratch, CPU": {
+      "VitaminC real (%)": 59.21,
+      "VitaminC synthetic (%)": 72.91
+    }
+  }
+}

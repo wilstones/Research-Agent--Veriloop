@@ -1,0 +1,12 @@
+# VeriLoop authorship header
+# Authors: Willie Matombo, Tino Abel Tembo, Thelma Munyuki (joint)
+# AI disclosure: this file was generated with an AI assistant (Claude, Anthropic) following our instructions.
+# Human contribution: we deployed the system with Docker on Windows and reported the port and configuration problems fixed here.
+# Training image (NVIDIA GPU): DeBERTa fine-tuning, retriever, distillation, calibration, evaluation.
+FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HF_HOME=/workspace/data/hf_cache
+WORKDIR /workspace
+COPY requirements.txt requirements-train.txt ./
+RUN pip install -r requirements-train.txt
+COPY . .
+CMD ["bash", "scripts/train_all.sh"]

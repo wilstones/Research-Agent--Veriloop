@@ -1,0 +1,12 @@
+{"id": "q01", "query": "What did the most recent IEA World Energy Outlook report about global battery storage capacity additions, and how do major forecasts differ for 2030?", "type": "numeric"}
+{"id": "q02", "query": "Which countries have passed comprehensive AI legislation as of this year, and what are the main obligations for general-purpose AI model providers in each?", "type": "breadth"}
+{"id": "q03", "query": "How much did global semiconductor sales grow last year according to industry associations, and which segments grew fastest?", "type": "numeric"}
+{"id": "q04", "query": "What were the key findings of the latest IPCC synthesis on remaining carbon budgets for 1.5 C, with the exact figures?", "type": "numeric"}
+{"id": "q05", "query": "Compare the release dates, parameter counts (if disclosed) and context windows of the three most recent frontier language models from major labs.", "type": "breadth"}
+{"id": "q06", "query": "What is the current status of the James Webb Space Telescope's observations of TRAPPIST-1 planets, and what have they found about atmospheres?", "type": "depth"}
+{"id": "q07", "query": "How many electric vehicles were sold worldwide last year, what share of new car sales was that, and which three countries led?", "type": "numeric"}
+{"id": "q08", "query": "What did the WHO's most recent global tuberculosis report say about incidence, deaths and treatment success rates?", "type": "numeric"}
+{"id": "q09", "query": "Summarize the evidence on four-day work week trials: which countries ran them, how many companies took part, and what outcomes were measured?", "type": "breadth"}
+{"id": "q10", "query": "What are the latest estimates of global data center electricity consumption, and how much is attributed to AI workloads?", "type": "numeric"}
+{"id": "q11", "query": "Which central banks changed interest rates in the last three months, by how much, and what reasons did they give?", "type": "time_sensitive"}
+{"id": "q12", "query": "What did the most recent UNHCR Global Trends report say about the number of forcibly displaced people, and the largest displacement situations?", "type": "numeric"}

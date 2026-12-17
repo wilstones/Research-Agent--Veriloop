@@ -1,0 +1,25 @@
+# VeriLoop authorship header
+# Authors: Willie Matombo, Tino Abel Tembo, Thelma Munyuki (joint)
+# AI disclosure: this file was generated with an AI assistant (Claude, Anthropic) following our instructions.
+# Human contribution: we deployed the system with Docker on Windows and reported the port and configuration problems fixed here.
+# One-click cloud deploy on Render (Blueprint). Two services: the full system and the offline demo.
+services:
+  - type: web
+    name: veriloop
+    runtime: docker
+    plan: starter            # needs >= 1 GB RAM for the local verifier
+    healthCheckPath: /healthz
+    disk: {name: data, mountPath: /data, sizeGB: 1}
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # set in the dashboard
+      - key: SERVICE_API_KEY
+        generateValue: true  # password for the web UI and API; see the dashboard
+      - key: VERIFY_MAX_COST_USD
+        value: "2.0"
+  - type: web
+    name: veriloop-demo
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    dockerCommand: sh -c "HOST=0.0.0.0 DEMO_PORT=$PORT python scripts/demo_offline.py"

@@ -1,0 +1,452 @@
+{
+  "note": "local tier = real model outputs; Claude tiers SIMULATED with the stated accuracies",
+  "cost_per_claim_assumed": {
+    "haiku": 0.00066,
+    "sonnet": 0.0132
+  },
+  "alpha": 0.05,
+  "delta": 0.1,
+  "scenarios": [
+    {
+      "name": "weaker Claude tiers",
+      "haiku_acc": 0.8,
+      "sonnet_acc": 0.9,
+      "certified": false,
+      "thresholds": {
+        "local_support": 0.95,
+        "local_refute": 1.01,
+        "local_nei": 0.95,
+        "llm": {
+          "haiku": 1.01
+        }
+      },
+      "cascade": {
+        "n": 2100,
+        "n_unsupported": 1060,
+        "misses": 67,
+        "local_supports": 0,
+        "local_support_error_rate": null,
+        "miss_rate": 0.06320754716981132,
+        "false_alarms": 100,
+        "false_alarm_rate": 0.09615384615384616,
+        "accuracy": 0.8985714285714286,
+        "cost_per_claim": 0.013860000000000003,
+        "llm_rate": 1.0,
+        "decided_by": {
+          "sonnet": 2100
+        }
+      },
+      "all_to_sonnet": null,
+      "two_tier_local_sonnet": {
+        "n": 2100,
+        "n_unsupported": 1060,
+        "misses": 67,
+        "local_supports": 0,
+        "local_support_error_rate": null,
+        "miss_rate": 0.06320754716981132,
+        "false_alarms": 100,
+        "false_alarm_rate": 0.09615384615384616,
+        "accuracy": 0.8985714285714286,
+        "cost_per_claim": 0.0132,
+        "llm_rate": 1.0,
+        "decided_by": {
+          "sonnet": 2100
+        }
+      },
+      "validity": {
+        "trials": 100,
+        "violation_rate": 0.69,
+        "delta": 0.1,
+        "alpha": 0.05,
+        "mean_test_miss_rate": 0.0532878828998213,
+        "mean_cost_per_claim": 0.013838748000000005,
+        "mean_llm_rate": 0.9984666666666666
+      },
+      "pareto": [
+        {
+          "cost": 0.0005042400000000001,
+          "miss_rate": 0.16569200779727095,
+          "false_alarm_rate": 0.24503764544832307,
+          "llm_rate": 0.23733333333333334,
+          "policy": {
+            "local_support": 0.5,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.00064944,
+          "miss_rate": 0.16439246263807666,
+          "false_alarm_rate": 0.24161533196440793,
+          "llm_rate": 0.23733333333333334,
+          "policy": {
+            "local_support": 0.5,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.6
+            }
+          }
+        },
+        {
+          "cost": 0.0006864000000000001,
+          "miss_rate": 0.0935672514619883,
+          "false_alarm_rate": 0.26420260095824777,
+          "llm_rate": 0.3333333333333333,
+          "policy": {
+            "local_support": 0.6,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0007895800000000001,
+          "miss_rate": 0.06302794022092267,
+          "false_alarm_rate": 0.2724161533196441,
+          "llm_rate": 0.3963333333333333,
+          "policy": {
+            "local_support": 0.7,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0009094800000000002,
+          "miss_rate": 0.04548408057179987,
+          "false_alarm_rate": 0.2813141683778234,
+          "llm_rate": 0.438,
+          "policy": {
+            "local_support": 0.8,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0009603000000000002,
+          "miss_rate": 0.0396361273554256,
+          "false_alarm_rate": 0.28952772073921973,
+          "llm_rate": 0.46166666666666667,
+          "policy": {
+            "local_support": 0.85,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0010357600000000002,
+          "miss_rate": 0.03508771929824561,
+          "false_alarm_rate": 0.29774127310061604,
+          "llm_rate": 0.48933333333333334,
+          "policy": {
+            "local_support": 0.9,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0011169400000000003,
+          "miss_rate": 0.029239766081871343,
+          "false_alarm_rate": 0.30390143737166325,
+          "llm_rate": 0.519,
+          "policy": {
+            "local_support": 0.93,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0012687400000000002,
+          "miss_rate": 0.01949317738791423,
+          "false_alarm_rate": 0.32306639288158795,
+          "llm_rate": 0.6023333333333334,
+          "policy": {
+            "local_support": 0.95,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0016999400000000005,
+          "miss_rate": 0.018193632228719947,
+          "false_alarm_rate": 0.30390143737166325,
+          "llm_rate": 0.6023333333333334,
+          "policy": {
+            "local_support": 0.95,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.6
+            }
+          }
+        },
+        {
+          "cost": 0.00249634,
+          "miss_rate": 0.015594541910331383,
+          "false_alarm_rate": 0.2867898699520876,
+          "llm_rate": 0.6023333333333334,
+          "policy": {
+            "local_support": 0.95,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.7
+            }
+          }
+        },
+        {
+          "cost": 0.0039571400000000005,
+          "miss_rate": 0.011695906432748537,
+          "false_alarm_rate": 0.2676249144421629,
+          "llm_rate": 0.6023333333333334,
+          "policy": {
+            "local_support": 0.95,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "stronger Claude tiers",
+      "haiku_acc": 0.88,
+      "sonnet_acc": 0.95,
+      "certified": true,
+      "thresholds": {
+        "local_support": 0.9,
+        "local_refute": 0.95,
+        "local_nei": 0.8,
+        "llm": {
+          "haiku": 1.01
+        }
+      },
+      "cascade": {
+        "n": 2100,
+        "n_unsupported": 1060,
+        "misses": 40,
+        "local_supports": 240,
+        "local_support_error_rate": 0.075,
+        "miss_rate": 0.03773584905660377,
+        "false_alarms": 49,
+        "false_alarm_rate": 0.047115384615384615,
+        "accuracy": 0.9380952380952381,
+        "cost_per_claim": 0.011893200000000001,
+        "llm_rate": 0.8580952380952381,
+        "decided_by": {
+          "local": 298,
+          "sonnet": 1802
+        }
+      },
+      "all_to_sonnet": {
+        "n": 2100,
+        "n_unsupported": 1060,
+        "misses": 22,
+        "local_supports": 0,
+        "local_support_error_rate": null,
+        "miss_rate": 0.020754716981132074,
+        "false_alarms": 58,
+        "false_alarm_rate": 0.05576923076923077,
+        "accuracy": 0.9438095238095238,
+        "cost_per_claim": 0.013860000000000003,
+        "llm_rate": 1.0,
+        "decided_by": {
+          "sonnet": 2100
+        }
+      },
+      "two_tier_local_sonnet": {
+        "n": 2100,
+        "n_unsupported": 1060,
+        "misses": 40,
+        "local_supports": 240,
+        "local_support_error_rate": 0.075,
+        "miss_rate": 0.03773584905660377,
+        "false_alarms": 49,
+        "false_alarm_rate": 0.047115384615384615,
+        "accuracy": 0.9380952380952381,
+        "cost_per_claim": 0.011326857142857144,
+        "llm_rate": 0.8580952380952381,
+        "decided_by": {
+          "local": 298,
+          "sonnet": 1802
+        }
+      },
+      "validity": {
+        "trials": 100,
+        "violation_rate": 0.01,
+        "delta": 0.1,
+        "alpha": 0.05,
+        "mean_test_miss_rate": 0.02675794927405716,
+        "mean_cost_per_claim": 0.0121107404,
+        "mean_llm_rate": 0.8978733333333334
+      },
+      "pareto": [
+        {
+          "cost": 0.00038984,
+          "miss_rate": 0.15659519168291097,
+          "false_alarm_rate": 0.23613963039014374,
+          "llm_rate": 0.23733333333333334,
+          "policy": {
+            "local_support": 0.5,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0005368,
+          "miss_rate": 0.08512020792722547,
+          "false_alarm_rate": 0.24161533196440793,
+          "llm_rate": 0.3333333333333333,
+          "policy": {
+            "local_support": 0.6,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0006267800000000001,
+          "miss_rate": 0.0539311241065627,
+          "false_alarm_rate": 0.24982888432580425,
+          "llm_rate": 0.3963333333333333,
+          "policy": {
+            "local_support": 0.7,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.00068068,
+          "miss_rate": 0.03573749187784275,
+          "false_alarm_rate": 0.2532511978097194,
+          "llm_rate": 0.438,
+          "policy": {
+            "local_support": 0.8,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0007271000000000001,
+          "miss_rate": 0.029889538661468484,
+          "false_alarm_rate": 0.25530458590006844,
+          "llm_rate": 0.46166666666666667,
+          "policy": {
+            "local_support": 0.85,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0007717600000000001,
+          "miss_rate": 0.025341130604288498,
+          "false_alarm_rate": 0.2614647501711157,
+          "llm_rate": 0.48933333333333334,
+          "policy": {
+            "local_support": 0.9,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0008485400000000002,
+          "miss_rate": 0.01949317738791423,
+          "false_alarm_rate": 0.2676249144421629,
+          "llm_rate": 0.519,
+          "policy": {
+            "local_support": 0.93,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0009783400000000003,
+          "miss_rate": 0.009096816114359974,
+          "false_alarm_rate": 0.28199863107460643,
+          "llm_rate": 0.6023333333333334,
+          "policy": {
+            "local_support": 0.95,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.5
+            }
+          }
+        },
+        {
+          "cost": 0.0013303400000000002,
+          "miss_rate": 0.008447043534762833,
+          "false_alarm_rate": 0.2737850787132101,
+          "llm_rate": 0.6023333333333334,
+          "policy": {
+            "local_support": 0.95,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.6
+            }
+          }
+        },
+        {
+          "cost": 0.00216194,
+          "miss_rate": 0.005847953216374269,
+          "false_alarm_rate": 0.25804243668720056,
+          "llm_rate": 0.6023333333333334,
+          "policy": {
+            "local_support": 0.95,
+            "local_refute": 0.5,
+            "local_nei": 0.6,
+            "llm": {
+              "haiku": 0.7
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

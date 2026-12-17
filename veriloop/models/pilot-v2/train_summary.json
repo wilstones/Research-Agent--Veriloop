@@ -1,0 +1,11 @@
+{
+  "steps": 3000,
+  "examples_seen": 192000,
+  "epochs": 0.663,
+  "best_dev_acc": 0.5353333353996277,
+  "parameters": 7356675,
+  "train_minutes": 47.44,
+  "threads": 2,
+  "batch_size": 64,
+  "lr": 0.0002
+}

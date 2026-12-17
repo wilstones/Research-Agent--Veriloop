@@ -1,0 +1,12 @@
+{"step": 500, "examples_seen": 32000, "train_loss": 0.9, "dev_acc": 0.4947, "lr": 0.0004992402205892358, "minutes": 5.84, "best": true}
+{"step": 1000, "examples_seen": 64000, "train_loss": 0.8156, "dev_acc": 0.5173, "lr": 0.0004842816417907759, "minutes": 12.15, "best": true}
+{"step": 1500, "examples_seen": 96000, "train_loss": 0.7934, "dev_acc": 0.5237, "lr": 0.0004512675132818908, "minutes": 18.58, "best": true}
+{"step": 2000, "examples_seen": 128000, "train_loss": 0.7778, "dev_acc": 0.5163, "lr": 0.0004027421583560413, "minutes": 27.15}
+{"step": 2500, "examples_seen": 160000, "train_loss": 0.7637, "dev_acc": 0.5287, "lr": 0.0003424453150114023, "minutes": 36.72, "best": true}
+{"step": 3000, "examples_seen": 192000, "train_loss": 0.7486, "dev_acc": 0.5447, "lr": 0.0002750239229060246, "minutes": 42.92, "best": true}
+{"step": 3500, "examples_seen": 224000, "train_loss": 0.7291, "dev_acc": 0.5543, "lr": 0.00020567399435824366, "minutes": 48.85, "best": true}
+{"step": 4000, "examples_seen": 256000, "train_loss": 0.7184, "dev_acc": 0.555, "lr": 0.00013974016957434208, "minutes": 58.24, "best": true}
+{"step": 4500, "examples_seen": 288000, "train_loss": 0.7145, "dev_acc": 0.5543, "lr": 8.23038174651942e-05, "minutes": 73.26}
+{"step": 5000, "examples_seen": 319965, "train_loss": 0.7143, "dev_acc": 0.553, "lr": 3.779142617884823e-05, "minutes": 79.36}
+{"step": 5500, "examples_seen": 351965, "train_loss": 0.7055, "dev_acc": 0.5527, "lr": 9.633463794054776e-06, "minutes": 85.78}
+{"step": 6000, "examples_seen": 383965, "train_loss": 0.6959, "dev_acc": 0.551, "lr": 0.0, "minutes": 91.79}

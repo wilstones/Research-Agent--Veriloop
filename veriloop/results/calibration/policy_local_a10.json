@@ -1,0 +1,42 @@
+{
+  "local_support": 0.7,
+  "local_refute": 1.01,
+  "local_nei": 1.01,
+  "llm": {},
+  "alpha": 0.1,
+  "delta": 0.1,
+  "certified": true,
+  "n_calibration": 2100,
+  "stats": {
+    "calibration": {
+      "n": 2100,
+      "n_unsupported": 1060,
+      "misses": 57,
+      "miss_rate": 0.05377358490566038,
+      "false_alarms": 632,
+      "false_alarm_rate": 0.6076923076923076,
+      "accuracy": 0.48523809523809525,
+      "cost_per_claim": 0.0,
+      "llm_rate": 0.0,
+      "decided_by": {
+        "local": 2100
+      }
+    },
+    "p_value": 3.772722354141606e-08,
+    "miss_rate_upper_95": 0.06659751455682092,
+    "all_records": {
+      "n": 3000,
+      "n_unsupported": 1539,
+      "misses": 91,
+      "miss_rate": 0.05912930474333983,
+      "false_alarms": 875,
+      "false_alarm_rate": 0.5989048596851472,
+      "accuracy": 0.49266666666666664,
+      "cost_per_claim": 0.0,
+      "llm_rate": 0.0,
+      "decided_by": {
+        "local": 3000
+      }
+    }
+  }
+}

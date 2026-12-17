@@ -1,0 +1,10 @@
+.env
+data/
+logs/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+models/deberta-*/
+models/retriever-*/
+results/eval/

@@ -1,0 +1,62 @@
+# VeriLoop authorship header
+# Authors: Willie Matombo, Tino Abel Tembo, Thelma Munyuki (joint)
+# AI disclosure: this file was generated with an AI assistant (Claude, Anthropic) following our instructions.
+# Human contribution: we deployed the system with Docker on Windows and reported the port and configuration problems fixed here.
+# docker compose up --build -d                           full system on http://localhost:8000 (needs .env)
+# docker compose --profile demo up --build demo          offline demo on http://localhost:8765 (no API key)
+# docker compose --profile tools run --rm tools          run the test suite
+# docker compose --profile train run --rm train          GPU training pipeline (NVIDIA GPU)
+services:
+  veriloop:
+    build: .
+    image: veriloop:2
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - veriloop-data:/data
+      - ./models:/app/models
+    restart: unless-stopped
+
+  demo:
+    profiles: ["demo"]
+    image: veriloop:2
+    build: .
+    command: ["python", "scripts/demo_offline.py"]
+    environment: {HOST: "0.0.0.0", DEMO_PORT: "8765"}
+    ports: ["8765:8765"]
+    volumes:
+      - demo-data:/data
+
+  tools:
+    profiles: ["tools"]
+    image: veriloop:2
+    build: .
+    command: ["python", "-m", "pytest", "-q"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+
+  train:
+    profiles: ["train"]
+    build: {context: ., dockerfile: Dockerfile.gpu}
+    env_file:
+      - path: .env
+        required: false
+    environment: {QUICK: "${QUICK:-0}"}
+    volumes:
+      - ./models:/workspace/models
+      - ./data:/workspace/data
+      - ./results:/workspace/results
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+
+volumes:
+  veriloop-data:
+  demo-data:

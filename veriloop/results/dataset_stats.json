@@ -1,0 +1,129 @@
+{
+  "split_sizes": {
+    "train": {
+      "SUPPORTS": 185714,
+      "REFUTES": 131958,
+      "NOT ENOUGH INFO": 52981,
+      "total": 370653
+    },
+    "dev": {
+      "SUPPORTS": 31484,
+      "REFUTES": 22528,
+      "NOT ENOUGH INFO": 9042,
+      "total": 63054
+    },
+    "test": {
+      "SUPPORTS": 27664,
+      "REFUTES": 20265,
+      "NOT ENOUGH INFO": 7268,
+      "total": 55197
+    }
+  },
+  "revision_type": {
+    "train": {
+      "real": 248953,
+      "synthetic": 121700
+    },
+    "dev": {
+      "real": 42290,
+      "synthetic": 20764
+    },
+    "test": {
+      "real": 34481,
+      "synthetic": 20716
+    }
+  },
+  "length_words": {
+    "claim": {
+      "count": 370653.0,
+      "mean": 12.6,
+      "std": 6.0,
+      "min": 1.0,
+      "50%": 11.0,
+      "90%": 20.0,
+      "99%": 32.0,
+      "max": 165.0
+    },
+    "evidence": {
+      "count": 370653.0,
+      "mean": 29.5,
+      "std": 16.9,
+      "min": 1.0,
+      "50%": 26.0,
+      "90%": 48.0,
+      "99%": 87.0,
+      "max": 815.0
+    }
+  },
+  "number_status_by_label": {
+    "SUPPORTS": {
+      "all match": 0.187,
+      "no numbers": 0.51,
+      "some missing": 0.302
+    },
+    "REFUTES": {
+      "all match": 0.108,
+      "no numbers": 0.505,
+      "some missing": 0.387
+    },
+    "NOT ENOUGH INFO": {
+      "all match": 0.076,
+      "no numbers": 0.523,
+      "some missing": 0.401
+    }
+  },
+  "claims_with_numbers": 0.4897,
+  "cleaning": {
+    "train": {
+      "rows": 370653,
+      "duplicates": 2965,
+      "empty": 0
+    },
+    "dev": {
+      "rows": 63054,
+      "duplicates": 630,
+      "empty": 0
+    },
+    "test": {
+      "rows": 55197,
+      "duplicates": 517,
+      "empty": 0
+    },
+    "test_pairs_in_train": 0
+  },
+  "calibration_set": {
+    "SUPPORTS": 1510,
+    "REFUTES": 944,
+    "NOT ENOUGH INFO": 546
+  },
+  "pieces": {
+    "median": 49.0,
+    "p99": 134.0,
+    "share_over_128": 0.01245
+  },
+  "hard_negatives": {
+    "rows": 40000,
+    "by_kind": {
+      "entity": 18820,
+      "negation": 13296,
+      "comparison": 3197,
+      "number": 1674,
+      "year": 1530,
+      "date": 1130,
+      "money": 206,
+      "percent": 147
+    },
+    "labels": {
+      "REFUTES": 40000
+    }
+  },
+  "augmented_evidence_words": {
+    "median": 56.0,
+    "p90": 81.0
+  },
+  "training_mixture_v2": {
+    "vitaminc_replay": 129728,
+    "long_page_copies": 120000,
+    "hard_negatives": 40000
+  }
+}

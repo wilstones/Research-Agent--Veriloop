@@ -1,0 +1,106 @@
+{
+  "test_size": 55197,
+  "accuracy": 0.6435,
+  "macro_f1": 0.5959,
+  "recall": {
+    "SUPPORTS": 0.7239,
+    "REFUTES": 0.6205,
+    "NOT ENOUGH INFO": 0.4016
+  },
+  "precision": {
+    "SUPPORTS": 0.7134,
+    "REFUTES": 0.5684,
+    "NOT ENOUGH INFO": 0.5836
+  },
+  "confusion_matrix": {
+    "rows_true_cols_pred": [
+      "SUPPORTS",
+      "REFUTES",
+      "NOT ENOUGH INFO"
+    ],
+    "counts": [
+      [
+        20027,
+        6732,
+        905
+      ],
+      [
+        6512,
+        12575,
+        1178
+      ],
+      [
+        1532,
+        2817,
+        2919
+      ]
+    ]
+  },
+  "errors": 19676,
+  "refutes_predicted_supports": 6512,
+  "accuracy_by_revision_type": {
+    "real": 0.5921,
+    "synthetic": 0.7291
+  },
+  "calibration": {
+    "temperature": 1.3178,
+    "ece_test_raw": 0.0331,
+    "ece_test_scaled": 0.0213,
+    "ece_calib_raw": 0.0517,
+    "ece_calib_scaled": 0.0217
+  },
+  "contrastive": {
+    "groups": 25517,
+    "all_correct": 8922,
+    "rate": 0.3496
+  },
+  "changed_numbers": {
+    "n": 2772,
+    "caught": 2292,
+    "to_refutes": 2102,
+    "to_nei": 190,
+    "rate": 0.8268,
+    "examples": [
+      {
+        "claim": "Nilsen recorded a 30 minutes video to say she was gay .",
+        "evidence": "On June 9 , 2015 , Nilsen uploaded a 20 minute video on her YouTube channel , in which she came out as gay.",
+        "prediction": "REFUTES"
+      },
+      {
+        "claim": "Tejas Networks is among 15 largest mobile handset sellers in the world .",
+        "evidence": "Alcatel-Lucent # Juniper Networks # Tejas NetworksThe world 's 10 largest mobile phone handset vendors measured by unit sales in the second quarter of 2013 are ( global market share shown in parentheses ) :",
+        "prediction": "REFUTES"
+      },
+      {
+        "claim": "Indus Towers is one of the 15 largest mobile handset sellers in the world .",
+        "evidence": "Alcatel-Lucent # Juniper Networks # Indus TowersThe world 's 10 largest mobile phone handset vendors measured by unit sales in the second quarter of 2013 are ( global market share shown in parentheses ) :",
+        "prediction": "REFUTES"
+      },
+      {
+        "claim": "The 2013 Green Bay Packers season was their 90th appearance in the National Football League .",
+        "evidence": "The 2010 Green Bay Packers season was the 90th season in the National Football League for the Packers and the 92nd season for the team overall .",
+        "prediction": "SUPPORTS"
+      },
+      {
+        "claim": "The 2013 Green Bay Packers season was their 91st appearance in the National Football League .",
+        "evidence": "The 2010 Green Bay Packers season was the 91st season in the National Football League for the Packers and the 92nd season for the team overall .",
+        "prediction": "SUPPORTS"
+      },
+      {
+        "claim": "Sammer replaced Nerlinger during UEFA 2015 .",
+        "evidence": "On 2 July , the club announced that Matthias Sammer replaced Christian Nerlinger during UEFA Euro 2012 .",
+        "prediction": "REFUTES"
+      },
+      {
+        "claim": "The game finished with a 2-1 draw .",
+        "evidence": "Juan Mata gave United the lead away at Sunderland but Jack Rodwell equalised on his debut , meaning the game finished 1-1 , before United laboured to a 0\ufffd0 draw against Burnley , despite Angel Di Mar\ufffda making his debut for the Red Devils .",
+        "prediction": "REFUTES"
+      },
+      {
+        "claim": "Metallica signed with Elektra on September 18 and released the album again on November 19 .",
+        "evidence": "On September 12 , Metallica signed with Elektra , who re-released the album on November 19 .",
+        "prediction": "REFUTES"
+      }
+    ]
+  }
+}

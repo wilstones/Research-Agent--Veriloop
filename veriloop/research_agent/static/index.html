@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  VeriLoop authorship header
+  Authors: Willie Matombo, Tino Abel Tembo, Thelma Munyuki (joint)
+  AI disclosure: this file was generated with an AI assistant (Claude, Anthropic) following our instructions.
+  Human contribution: we specified the pages (research, check a report, history, monitor), tested them in the browser and asked for the progress messages that explain failures (no citations, unreadable pages).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="VeriLoop home">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 13.5l4.5 4.5L21 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 13a8 8 0 1 1-3.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
+    <span>VeriLoop</span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-view="research">Research</button>
+    <button role="tab" aria-selected="false" data-view="verify">Check a report</button>
+    <button role="tab" aria-selected="false" data-view="history">History</button>
+    <button role="tab" aria-selected="false" data-view="monitor">Monitor</button>
+  </nav>
+  <div class="bar-right">
+    <span id="tiers" class="tiers" title="Verification tiers, cheapest first"></span>
+    <button id="keyBtn" class="ghost" hidden>API key</button>
+  </div>
+</header>
+
+<main id="desk" class="desk">
+  <!-- left: composer + progress -->
+  <section class="rail" aria-label="Compose">
+    <form id="researchForm" class="view-research composer">
+      <label for="query">Question</label>
+      <textarea id="query" rows="5" required minlength="3" placeholder="What does the 2026 IEA report say about global battery storage additions, and how do the major forecasts differ?"></textarea>
+      <fieldset class="seg" id="modeSeg">
+        <legend>Pipeline</legend>
+        <label><input type="radio" name="mode" value="veriloop" checked><span>Cascade</span></label>
+        <label><input type="radio" name="mode" value="veriloop_llm"><span>Claude only</span></label>
+        <label><input type="radio" name="mode" value="veriloop_local"><span>Local only</span></label>
+        <label><input type="radio" name="mode" value="multi"><span>No checking</span></label>
+      </fieldset>
+      <p class="hint" id="modeHint">Rules, then our trained model, then Claude only for claims the model is unsure about.</p>
+      <label for="effort">Depth</label>
+      <select id="effort"><option value="low">Quick (2 agents)</option><option value="medium" selected>Standard (up to 6 agents)</option><option value="high">Deep (up to 15 agents)</option></select>
+      <button class="primary" type="submit">Start research</button>
+    </form>
+
+    <form id="verifyForm" class="view-verify composer" hidden>
+      <label for="vtext">Report with numbered citations</label>
+      <textarea id="vtext" rows="12" required placeholder="Paste any AI-written or human report. Cite with [1], [2] and end with a numbered sources list:&#10;&#10;## Sources&#10;1. [Title](https://...)"></textarea>
+      <fieldset class="seg" id="tierSeg">
+        <legend>Checker</legend>
+        <label><input type="radio" name="tiers" value="cascade" checked><span>Cascade</span></label>
+        <label><input type="radio" name="tiers" value="llm"><span>Claude only</span></label>
+        <label><input type="radio" name="tiers" value="local"><span>Local only</span></label>
+      </fieldset>
+      <button class="primary" type="submit">Check citations</button>
+      <button class="ghost" type="button" id="loadSample">Load an example</button>
+    </form>
+
+    <ol id="timeline" class="timeline" aria-live="polite"></ol>
+  </section>
+
+  <!-- centre: manuscript -->
+  <section class="sheet" aria-label="Report">
+    <div id="summary" class="summary" hidden></div>
+    <article id="report" class="manuscript">
+      <div class="empty">
+        <h1>Every citation, checked against its source.</h1>
+        <p>VeriLoop researches a question with a team of agents, then reads the page behind every cited sentence. Sentences the source does not back are traced to where the mistake happened and fixed before you see the report.</p>
+        <p class="legend"><span class="claim v-sup">Supported</span> <span class="claim v-ref">Contradicted by its source</span> <span class="claim v-nei">Not backed by its source</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- right: margin -->
+  <aside class="margin" aria-label="Claim detail">
+    <div id="detail" class="detail"><p class="muted">Select an underlined sentence to see the evidence, which tier decided it, and what was repaired.</p></div>
+  </aside>
+</main>
+
+<main id="historyView" class="page" hidden>
+  <h2>Recent jobs</h2>
+  <table class="jobs"><thead><tr><th>Started</th><th>Type</th><th>Question or report</th><th>Status</th></tr></thead><tbody id="jobsBody"></tbody></table>
+</main>
+
+<main id="monitorView" class="page" hidden>
+  <h2>Monitor</h2>
+  <div id="monitorBody"></div>
+</main>
+
+<dialog id="keyDialog">
+  <form method="dialog">
+    <label for="keyInput">Service API key</label>
+    <input id="keyInput" type="password" autocomplete="off">
+    <p class="hint">Set by whoever runs this server (SERVICE_API_KEY). Stored in this browser only.</p>
+    <menu><button value="cancel" class="ghost">Cancel</button><button value="ok" class="primary">Save key</button></menu>
+  </form>
+</dialog>
+<script src="/static/app.js" type="module"></script>
+</body>
+</html>

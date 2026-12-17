@@ -1,0 +1,11 @@
+{
+  "local_support": 0.0,
+  "local_refute": 0.9,
+  "local_nei": 1.01,
+  "llm": {},
+  "alpha": null,
+  "delta": null,
+  "certified": false,
+  "n_calibration": 0,
+  "stats": {}
+}

@@ -1,0 +1,9 @@
+# Training and evaluation extras (GPU machine). Install PyTorch for your CUDA version first.
+-r requirements.txt
+transformers>=4.45
+peft>=0.12
+accelerate>=0.33
+datasets>=2.20
+sentence-transformers>=3.0
+scikit-learn>=1.4
+pytest>=8
